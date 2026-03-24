@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:skyview.gsfc.nasa.gov)",
+      "WebFetch(domain:reproject.readthedocs.io)",
+      "WebFetch(domain:astroquery.readthedocs.io)",
+      "WebFetch(domain:github.com)",
+      "Read(//c/Python_3.11.9//**)",
+      "Bash(/c/Python_3.11.9/python -m pip install -r /d/astro_spectrum/backend/requirements.txt)",
+      "Bash(python download_data.py)",
+      "Bash(uvicorn:*)",
+      "Bash(curl -s http://localhost:8000/api/bands)",
+      "Bash(python -m json.tool)",
+      "Bash(curl -s \"http://localhost:8000/api/image?wl_min=380&wl_max=700\" -o /tmp/test_visible.png)",
+      "Bash(python -c \"from PIL import Image; img = Image.open\\(''/tmp/test_visible.png''\\); print\\(''Image size:'', img.size, ''mode:'', img.mode\\)\")",
+      "Bash(curl -v \"http://localhost:8000/api/image?wl_min=380&wl_max=700\" -o \"D:/test_visible.png\")",
+      "Bash(curl -s \"http://localhost:8000/api/image?wl_min=1000&wl_max=15000\" -o \"D:/test_ir.png\")",
+      "Bash(curl -s \"http://localhost:8000/api/image?wl_min=380&wl_max=700\" -o \"D:/test_vis_interp.png\")",
+      "Bash(curl -s \"http://localhost:8000/api/image?wl_min=500&wl_max=3000\" -o \"D:/test_gap_interp.png\")",
+      "Bash(curl -s \"http://localhost:8000/api/image?wl_min=100&wl_max=700\" -o \"D:/test_uv_clamp.png\")",
+      "Bash(curl -s \"http://localhost:8000/api/resolve?name=M42\")",
+      "Bash(curl -s \"http://localhost:8000/api/tile?band_id=dss_red&ra=83.82&dec=-5.39&fov=0.5\" -o \"D:/test_tile.png\")",
+      "Bash(python -c \"from PIL import Image; img=Image.open\\(''D:/test_tile.png''\\); print\\(''Tile PNG:'', img.size, img.mode\\)\")",
+      "Bash(curl -s http://localhost:8000/openapi.json)",
+      "Bash(python:*)",
+      "Bash(taskkill /F /IM python.exe)",
+      "Bash(curl -s \"http://localhost:8001/api/resolve?name=M42\")",
+      "Bash(curl -s \"http://localhost:8001/openapi.json\")",
+      "Bash(curl -s \"http://localhost:8001/api/resolve?name=NGC+1952\")",
+      "Bash(curl -s http://localhost:8001/api/bands)",
+      "Bash(curl -s http://localhost:8001/openapi.json)",
+      "Bash(netstat -ano)"
+    ]
+  }
+}
